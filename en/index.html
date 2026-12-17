@@ -261,7 +261,7 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
       <div class="portada-pie">
         <p class="rol">Software Engineering student at Dakota State University</p>
         <div>
-          <p class="intro">I write software people use to get their work done. A law firm in Bucaramanga runs its cases on the case manager I built, on desktop and on mobile. Aurora keeps the books for residential condominiums. And with a team I made Critical Condition, a platformer in Unity.</p>
+          <p class="intro">I develop management software for businesses and professionals. My projects include Gestor de Procesos, the platform a Bucaramanga law firm uses to manage its court cases on Windows and Android, and Aurora, an accounting system for condominiums governed by Colombia’s horizontal property regime. I also co-developed Critical Condition, a 3D platformer built in Unity.</p>
           <div class="enlaces">
             <a href="https://github.com/Jupa04" target="_blank" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/juan-pablo-nieto-parra-b1865b21b/" target="_blank" rel="noopener">LinkedIn</a>
@@ -294,9 +294,9 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <h2>Gestor de<br>Procesos</h2>
         </div>
         <dl class="ficha">
-          <div><dt>For</dt><dd>Nieto y Parra Abogados, in use since 2026</dd></div>
-          <div><dt>Platforms</dt><dd>Windows and Android, kept in sync</dd></div>
-          <div><dt>Built with</dt><dd>JavaScript, Electron, Kotlin, Jetpack Compose, Room, Hilt, Supabase, Gemini API, Rust and Tauri</dd></div>
+          <div><dt>Client</dt><dd>Nieto y Parra Abogados, in operation since 2026</dd></div>
+          <div><dt>Platforms</dt><dd>Windows and Android, synchronized</dd></div>
+          <div><dt>Technologies</dt><dd>JavaScript, Electron, Kotlin, Jetpack Compose, Room, Hilt, Supabase, Gemini API, Rust and Tauri</dd></div>
         </dl>
       </div>
 
@@ -308,29 +308,29 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <button class="pausa" type="button" hidden></button>
           <span class="avance"></span>
         </div>
-        <figcaption>Finding a case, reviewing its docket, moving a new court update into the case file and counting a deadline in business days. Demo data; the interface is in Spanish.</figcaption>
+        <figcaption>Demo: searching for a case, reviewing its docket, adding a court update to the case file and calculating a deadline in business days. Fictional data; the interface is in Spanish.</figcaption>
       </figure>
 
       <div class="cuerpo">
-        <p class="entrada">It brings the firm’s cases, clients, docket entries, deadlines and tasks together in a Windows program and an Android app that work on the same data.</p>
+        <p class="entrada">A comprehensive practice management platform for law firms. It centralizes cases, clients, docket entries, deadlines and tasks in a Windows desktop application and an Android app that operate on the same synchronized data.</p>
         <ul class="rasgos">
-          <li><h3>Case monitoring</h3><p>Checks each case in Colombia’s national court records and drops new entries into an inbox. Nothing reaches the case file until a lawyer approves it.</p></li>
-          <li><h3>AI document reading</h3><p>Reads complaints, court orders and filings through the Gemini API, drafts the case record and spots which party is a client, without sending the client list to the model.</p></li>
-          <li><h3>Business-day deadlines</h3><p>Counts deadlines around Colombian holidays, including the ones that move with Easter, and shows which days it skipped so the lawyer can check the math.</p></li>
-          <li><h3>Sync</h3><p>Supabase backend with two-step verification. On Android the database is encrypted with SQLCipher; if two people edit the same record, the app shows both versions.</p></li>
-          <li><h3>Signed updates</h3><p>Every package is checked with SHA-256 before it installs. If a version fails to start, the program rolls back to the previous one on its own.</p></li>
+          <li><h3>Case monitoring</h3><p>Checks case status in the Colombian judiciary’s national case lookup service and gathers new docket entries in a review queue. No entry is added to a case file without the lawyer’s approval.</p></li>
+          <li><h3>AI document analysis</h3><p>Analyzes complaints, court orders and filings through the Gemini API, proposes the case record and identifies which party is a client of the firm, without sending the client list to the model.</p></li>
+          <li><h3>Deadline calculation</h3><p>Computes deadlines in business days using Colombia’s holiday calendar, including the dates tied to Holy Week, and lists every excluded day so the result can be verified.</p></li>
+          <li><h3>Sync and security</h3><p>Supabase backend with two-step verification. On Android, the local database is encrypted with SQLCipher; when two users modify the same record, the system presents both versions for reconciliation.</p></li>
+          <li><h3>Verified updates</h3><p>Every package is validated with SHA-256 before installation. If a version fails to start, the system automatically restores the previous one.</p></li>
         </ul>
       </div>
 
       <div class="galeria">
-        <figure data-zoom tabindex="0"><div class="im"><img src="../img/gestor-expediente.webp" alt="A case file" width="1600" height="1000" loading="lazy"></div><figcaption>Case file: case details, parties, amount at stake and latest entry.</figcaption></figure>
-        <figure data-zoom tabindex="0"><div class="im"><img src="../img/gestor-novedades.webp" alt="Inbox of court updates" width="1600" height="1000" loading="lazy"></div><figcaption>Court updates waiting for review.</figcaption></figure>
-        <figure data-zoom tabindex="0"><div class="im"><img src="../img/gestor-agenda.webp" alt="Monthly deadline calendar" width="1600" height="1000" loading="lazy"></div><figcaption>The month’s deadlines.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="../img/gestor-expediente.webp" alt="A case file" width="1600" height="1000" loading="lazy"></div><figcaption>Case file: general details, parties, amount in dispute and latest entry.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="../img/gestor-novedades.webp" alt="Inbox of court updates" width="1600" height="1000" loading="lazy"></div><figcaption>Court updates pending review.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="../img/gestor-agenda.webp" alt="Monthly deadline calendar" width="1600" height="1000" loading="lazy"></div><figcaption>Monthly deadline calendar.</figcaption></figure>
       </div>
 
       <div class="licencia">
-        <p>Run a law practice and want to see it working with your own cases? I can walk you through it or explain how licensing works.</p>
-        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Gestor%20de%20Procesos">Ask about Gestor <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <p>Gestor de Procesos is available to law firms and independent attorneys. Please get in touch to schedule a demo or learn about licensing terms.</p>
+        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Gestor%20de%20Procesos">Request information <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </section>
@@ -344,9 +344,9 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <h2>Aurora</h2>
         </div>
         <dl class="ficha">
-          <div><dt>For</dt><dd>Property managers and accountants of residential condominiums</dd></div>
-          <div><dt>Platform</dt><dd>Windows, works offline</dd></div>
-          <div><dt>Built with</dt><dd>JavaScript, Electron, esbuild, SheetJS, Gemini API, Playwright and Node.js</dd></div>
+          <div><dt>Users</dt><dd>Condominium managers and accountants</dd></div>
+          <div><dt>Platform</dt><dd>Windows, no internet connection required</dd></div>
+          <div><dt>Technologies</dt><dd>JavaScript, Electron, esbuild, SheetJS, Gemini API, Playwright and Node.js</dd></div>
         </dl>
       </div>
 
@@ -358,29 +358,29 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <button class="pausa" type="button" hidden></button>
           <span class="avance"></span>
         </div>
-        <figcaption>Recording an apartment’s payment from the keyboard, then checking receivables aging, the income statement and the trial balance. Fictional property; the interface is in Spanish.</figcaption>
+        <figcaption>Demo: recording a unit’s payment from the keyboard and reviewing the receivables aging report, the income statement and the trial balance. Fictional property; the interface is in Spanish.</figcaption>
       </figure>
 
       <div class="cuerpo">
-        <p class="entrada">Accounting for condominiums and apartment buildings in Colombia under Law 675 of 2001: dues, collections, receivables, payments with tax withholding, financial statements and tax reporting, for several properties on one computer.</p>
+        <p class="entrada">Accounting system for condominiums governed by Colombia’s horizontal property law (Law 675 of 2001). It covers dues billing, collections, receivables, disbursements with tax withholding, financial statements and tax reporting, and supports multiple properties on a single computer.</p>
         <ul class="rasgos">
-          <li><h3>Keyboard-first collections</h3><p>Type the unit and its balance shows up; F2 fills in the total and Enter saves. It handles late-payment interest and early-payment discounts, and gets the receipt ready.</p></li>
-          <li><h3>An assistant that reads documents</h3><p>Invoices, bank statements and meeting minutes go through Gemini and come back as entries to review. Nothing is saved without confirmation.</p></li>
-          <li><h3>Historical data</h3><p>Imports the chart of accounts, contacts, units, receivables and vouchers from previous years, with balances that match to the cent.</p></li>
-          <li><h3>Licenses and backups</h3><p>Licenses signed with Ed25519 and tied to the machine, updates with automatic rollback, and a daily backup of every property.</p></li>
-          <li><h3>Tested screen by screen</h3><p>Automated Playwright tests go through 598 screens of the program without a single failure.</p></li>
+          <li><h3>Fast payment entry</h3><p>Payments are recorded entirely from the keyboard: entering the unit displays its balance, F2 applies the full amount and Enter posts the payment. It calculates late-payment interest and early-payment discounts and issues the corresponding receipt.</p></li>
+          <li><h3>Document assistant</h3><p>Processes invoices, bank statements and meeting minutes through Gemini and turns them into accounting entries for review. No transaction is posted without user confirmation.</p></li>
+          <li><h3>Historical data migration</h3><p>Imports the chart of accounts, third parties, units, receivables and vouchers from prior fiscal years, with balances reconciled to the cent.</p></li>
+          <li><h3>Licensing and backups</h3><p>Licenses digitally signed with Ed25519 and bound to the machine, updates with automatic rollback, and daily backups of every property.</p></li>
+          <li><h3>Quality assurance</h3><p>Automated Playwright tests cover all 598 screens of the system with no failures.</p></li>
         </ul>
       </div>
 
       <div class="galeria">
-        <figure data-zoom tabindex="0"><div class="im"><img src="../img/aurora-sencillo.webp" alt="Aurora home screen in simple mode" width="1600" height="1000" loading="lazy"></div><figcaption>Simple mode: the day’s tasks in plain language.</figcaption></figure>
-        <figure data-zoom tabindex="0"><div class="im"><img src="../img/aurora-edades.webp" alt="Receivables aging report" width="1600" height="1000" loading="lazy"></div><figcaption>Receivables aging, with impairment.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="../img/aurora-sencillo.webp" alt="Aurora home screen in simple mode" width="1600" height="1000" loading="lazy"></div><figcaption>Simplified mode: the day’s tasks in plain language.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="../img/aurora-edades.webp" alt="Receivables aging report" width="1600" height="1000" loading="lazy"></div><figcaption>Receivables aging report with impairment calculation.</figcaption></figure>
         <figure data-zoom tabindex="0"><div class="im"><img src="../img/aurora-balance.webp" alt="Trial balance in dark mode" width="1600" height="1000" loading="lazy"></div><figcaption>Trial balance in dark mode.</figcaption></figure>
       </div>
 
       <div class="licencia">
-        <p>Manage a condominium or keep its books? I can show it to you with a sample property or explain how licensing works.</p>
-        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Aurora">Ask about Aurora <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <p>Aurora is available to condominium management offices and accounting firms. Please get in touch to schedule a demo with a sample property or learn about licensing terms.</p>
+        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Aurora">Request information <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </section>
@@ -393,18 +393,18 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
     </div>
     <div class="caja">
       <div class="cab">
-        <p class="entrada" style="max-width:30ch">An astronaut with a jetpack crosses a trap-filled space station while his oxygen, which is also his health, runs out.</p>
+        <p class="entrada" style="max-width:36ch">A 3D platformer in which an astronaut equipped with a jetpack must cross a hazard-filled space station before running out of oxygen, which also serves as his health.</p>
         <dl class="ficha">
-          <div><dt>Team</dt><dd>Contest entry. I did everything except the character design.</dd></div>
+          <div><dt>Role</dt><dd>Team project developed for a competition. I was responsible for all development except the character design.</dd></div>
           <div><dt>Engine</dt><dd>Unity 6, built for WebGL</dd></div>
-          <div><dt>Built with</dt><dd>C#, toon shader, Maya and Git LFS</dd></div>
+          <div><dt>Technologies</dt><dd>C#, toon shader, Maya and Git LFS</dd></div>
         </dl>
       </div>
 
       <ul class="rasgos tres">
-        <li><h3>Mechanics</h3><p>Jetpack double jump, a helmet flashlight, checkpoints, rollers, sweepers and retractable spikes, and a vertical tower at the end.</p></li>
-        <li><h3>HUD in the visor</h3><p>Oxygen and fuel drawn on the helmet and the jetpack, plus a hologram that teaches the controls inside the level.</p></li>
-        <li><h3>Finishing touches</h3><p>Main menu, an ending cutscene with an escape pod, music and player sounds. Web build from the command line.</p></li>
+        <li><h3>Mechanics</h3><p>Jetpack double jump, helmet flashlight, checkpoints, rollers, sweepers, retractable spikes and a vertical tower climb as the final challenge.</p></li>
+        <li><h3>Integrated HUD</h3><p>Oxygen and fuel levels are displayed on the helmet visor and on the jetpack itself; an in-level hologram teaches the controls.</p></li>
+        <li><h3>Production</h3><p>Main menu, ending cutscene with an escape pod, music and sound effects. WebGL build automated from the command line.</p></li>
       </ul>
 
       <div class="mosaico">
@@ -430,7 +430,7 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
       <div class="bloque">
         <h3>Experience</h3>
         <div class="entradas">
-          <div class="item"><b>Freelance developer</b><span class="fecha">Aug – Sep 2026</span><span class="org">Nieto y Parra Abogados Ltda. · Bucaramanga, remote</span><p>Legal case management software built to handle multiple clients and automate data entry. It’s the Gestor de Procesos on this page.</p></div>
+          <div class="item"><b>Freelance developer</b><span class="fecha">Aug – Sep 2026</span><span class="org">Nieto y Parra Abogados Ltda. · Bucaramanga, remote</span><p>Designed and developed a platform for managing court cases, built to handle multiple clients and automate data entry. It is the Gestor de Procesos presented on this page.</p></div>
           <div class="item"><b>Freelance translator</b><span class="fecha">Feb – Mar 2025</span><span class="org">Alderon Games · Australia, remote</span><p>Localized the video game Path of Titans from English into Latin American Spanish.</p></div>
         </div>
       </div>
@@ -457,13 +457,13 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
       </div>
 
       <div class="bloque">
-        <h3>Tools</h3>
-        <p class="texto-plano">JavaScript, Node.js and Electron; Kotlin with Jetpack Compose; C# and Unity; Python; SQL and Supabase; Rust; AI APIs such as Gemini; testing with Playwright; Git and GitHub; 3D modeling in Maya.</p>
+        <h3>Technical skills</h3>
+        <p class="texto-plano">JavaScript, Node.js and Electron; Kotlin with Jetpack Compose; C# and Unity; Python; SQL and Supabase; Rust; integration of AI APIs such as Gemini; automated testing with Playwright; version control with Git and GitHub; 3D modeling in Maya.</p>
       </div>
 
       <div class="bloque">
         <h3>Languages</h3>
-        <p class="texto-plano">Native Spanish and bilingual English. I’ve worked as an English-to-Spanish translator.</p>
+        <p class="texto-plano">Spanish (native) and English (bilingual), with professional experience in English-to-Spanish translation.</p>
       </div>
     </div>
   </section>
@@ -488,8 +488,8 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
 
 <footer class="contacto" id="contacto">
   <div class="caja">
-    <h2>Get in touch</h2>
-    <p class="para">For Gestor de Procesos or Aurora licenses, a demo, or if you’d like to work with me.</p>
+    <h2>Contact</h2>
+    <p class="para">To request a license for Gestor de Procesos or Aurora, schedule a demo, or discuss career opportunities.</p>
     <a class="correo" href="mailto:jupa.nipa2004@gmail.com">jupa.nipa2004@gmail.com</a>
     <div class="acciones">
       <button class="copiar" type="button" id="copiar">Copy email</button>

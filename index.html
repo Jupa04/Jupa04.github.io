@@ -260,7 +260,7 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
       <div class="portada-pie">
         <p class="rol">Estudiante de Ingeniería de Software en Dakota State University</p>
         <div>
-          <p class="intro">Escribo programas que la gente usa para trabajar. Un despacho de abogados de Bucaramanga lleva sus procesos en el gestor que hice, en el computador y en el celular. Aurora lleva la contabilidad de conjuntos residenciales. Y con un equipo hice Critical Condition, un juego de plataformas en Unity.</p>
+          <p class="intro">Desarrollo software de gestión para empresas y profesionales. Entre mis proyectos se encuentran el Gestor de Procesos, la plataforma con la que un despacho de abogados de Bucaramanga administra sus procesos judiciales en Windows y Android, y Aurora, un sistema contable para copropiedades sometidas al régimen de propiedad horizontal. También participé en el desarrollo de Critical Condition, un videojuego de plataformas en 3D construido en Unity.</p>
           <div class="enlaces">
             <a href="https://github.com/Jupa04" target="_blank" rel="noopener">GitHub</a>
             <a href="https://www.linkedin.com/in/juan-pablo-nieto-parra-b1865b21b/" target="_blank" rel="noopener">LinkedIn</a>
@@ -293,9 +293,9 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <h2>Gestor de<br>Procesos</h2>
         </div>
         <dl class="ficha">
-          <div><dt>Para</dt><dd>Nieto y Parra Abogados, en uso desde 2026</dd></div>
-          <div><dt>Plataformas</dt><dd>Windows y Android, sincronizados</dd></div>
-          <div><dt>Hecho con</dt><dd>JavaScript, Electron, Kotlin, Jetpack Compose, Room, Hilt, Supabase, API de Gemini, Rust y Tauri</dd></div>
+          <div><dt>Cliente</dt><dd>Nieto y Parra Abogados, en operación desde 2026</dd></div>
+          <div><dt>Plataformas</dt><dd>Windows y Android, con sincronización</dd></div>
+          <div><dt>Tecnologías</dt><dd>JavaScript, Electron, Kotlin, Jetpack Compose, Room, Hilt, Supabase, API de Gemini, Rust y Tauri</dd></div>
         </dl>
       </div>
 
@@ -307,29 +307,29 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <button class="pausa" type="button" hidden></button>
           <span class="avance"></span>
         </div>
-        <figcaption>Buscar un proceso, revisar sus actuaciones, pasar una novedad de la Rama Judicial al expediente y contar un término en días hábiles. Datos de demostración.</figcaption>
+        <figcaption>Demostración: búsqueda de un proceso, consulta de sus actuaciones, incorporación de una novedad de la Rama Judicial al expediente y cómputo de un término en días hábiles. Datos ficticios.</figcaption>
       </figure>
 
       <div class="cuerpo">
-        <p class="entrada">Reúne los procesos, clientes, actuaciones, vencimientos y tareas del despacho en un programa de Windows y una app de Android que trabajan sobre los mismos datos.</p>
+        <p class="entrada">Plataforma integral para la gestión de despachos de abogados. Centraliza procesos, clientes, actuaciones, vencimientos y tareas en una aplicación de escritorio para Windows y una aplicación móvil para Android que operan sobre la misma información sincronizada.</p>
         <ul class="rasgos">
-          <li><h3>Vigilancia de procesos</h3><p>Revisa los procesos en la Consulta Nacional Unificada y deja las actuaciones nuevas en una bandeja. Nada entra al expediente hasta que el abogado lo aprueba.</p></li>
-          <li><h3>Lectura de documentos con IA</h3><p>Lee demandas, autos y memoriales con la API de Gemini, propone la ficha del proceso y reconoce cuál de las partes es cliente, sin enviar la lista de clientes al modelo.</p></li>
-          <li><h3>Términos en días hábiles</h3><p>Cuenta plazos con los festivos colombianos, incluidos los que se mueven con la Pascua, y muestra qué días excluyó para que el abogado verifique la cuenta.</p></li>
-          <li><h3>Sincronización</h3><p>Servidor en Supabase con verificación en dos pasos. En Android la base va cifrada con SQLCipher; si dos personas editan lo mismo, el programa muestra las dos versiones.</p></li>
-          <li><h3>Actualizaciones firmadas</h3><p>Cada paquete se verifica con SHA-256 antes de instalarse. Si una versión no arranca, el programa vuelve solo a la anterior.</p></li>
+          <li><h3>Vigilancia de procesos</h3><p>Consulta el estado de los procesos en la Consulta Nacional Unificada de la Rama Judicial y reúne las actuaciones nuevas en una bandeja de revisión. Ninguna actuación se incorpora al expediente sin la aprobación del abogado.</p></li>
+          <li><h3>Análisis de documentos con inteligencia artificial</h3><p>Analiza demandas, autos y memoriales mediante la API de Gemini, propone la ficha del proceso e identifica cuál de las partes es cliente del despacho, sin transmitir al modelo el listado de clientes.</p></li>
+          <li><h3>Cómputo de términos</h3><p>Calcula plazos en días hábiles conforme al calendario de festivos de Colombia, incluidos los que dependen de la Semana Santa, y detalla los días excluidos para facilitar su verificación.</p></li>
+          <li><h3>Sincronización y seguridad</h3><p>Servidor en Supabase con verificación en dos pasos. En Android, la base de datos local se cifra con SQLCipher; cuando dos usuarios modifican el mismo registro, el sistema presenta ambas versiones para su conciliación.</p></li>
+          <li><h3>Actualizaciones verificadas</h3><p>Cada paquete se valida con SHA-256 antes de su instalación. Si una versión presenta fallas al iniciar, el sistema restablece automáticamente la versión anterior.</p></li>
         </ul>
       </div>
 
       <div class="galeria">
-        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-expediente.webp" alt="Expediente de un proceso" width="1600" height="1000" loading="lazy"></div><figcaption>Expediente: datos del proceso, partes, cuantía y última actuación.</figcaption></figure>
-        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-novedades.webp" alt="Bandeja de novedades de la Rama Judicial" width="1600" height="1000" loading="lazy"></div><figcaption>Novedades de la Rama Judicial, esperando revisión.</figcaption></figure>
-        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-agenda.webp" alt="Agenda mensual de vencimientos" width="1600" height="1000" loading="lazy"></div><figcaption>Agenda de vencimientos del mes.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-expediente.webp" alt="Expediente de un proceso" width="1600" height="1000" loading="lazy"></div><figcaption>Expediente del proceso: datos generales, partes, cuantía y última actuación.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-novedades.webp" alt="Bandeja de novedades de la Rama Judicial" width="1600" height="1000" loading="lazy"></div><figcaption>Bandeja de novedades de la Rama Judicial pendientes de revisión.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-agenda.webp" alt="Agenda mensual de vencimientos" width="1600" height="1000" loading="lazy"></div><figcaption>Agenda mensual de vencimientos.</figcaption></figure>
       </div>
 
       <div class="licencia">
-        <p>¿Tienes un despacho y quieres verlo funcionando con tus procesos? Te muestro el programa o te cuento cómo funcionan las licencias.</p>
-        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Gestor%20de%20Procesos">Escribir sobre el Gestor <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <p>El Gestor de Procesos está disponible para despachos y abogados independientes. Escríbame para agendar una demostración o conocer las condiciones de licenciamiento.</p>
+        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Gestor%20de%20Procesos">Solicitar información <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </section>
@@ -343,9 +343,9 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <h2>Aurora</h2>
         </div>
         <dl class="ficha">
-          <div><dt>Para</dt><dd>Administradores y contadores de conjuntos residenciales</dd></div>
-          <div><dt>Plataforma</dt><dd>Windows, funciona sin internet</dd></div>
-          <div><dt>Hecho con</dt><dd>JavaScript, Electron, esbuild, SheetJS, API de Gemini, Playwright y Node.js</dd></div>
+          <div><dt>Usuarios</dt><dd>Administradores y contadores de copropiedades</dd></div>
+          <div><dt>Plataforma</dt><dd>Windows, sin necesidad de conexión a internet</dd></div>
+          <div><dt>Tecnologías</dt><dd>JavaScript, Electron, esbuild, SheetJS, API de Gemini, Playwright y Node.js</dd></div>
         </dl>
       </div>
 
@@ -357,29 +357,29 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
           <button class="pausa" type="button" hidden></button>
           <span class="avance"></span>
         </div>
-        <figcaption>Registrar el pago de un apartamento con el teclado y revisar la cartera por edades, el estado de resultados y el balance de prueba. Copropiedad ficticia.</figcaption>
+        <figcaption>Demostración: registro del pago de un inmueble desde el teclado y consulta de la cartera por edades, el estado de resultados y el balance de prueba. Copropiedad ficticia.</figcaption>
       </figure>
 
       <div class="cuerpo">
-        <p class="entrada">Contabilidad para conjuntos y edificios en Colombia, según la Ley 675 de 2001: cuotas, recaudos, cartera, egresos con retención, estados financieros e información exógena, para varias copropiedades en el mismo equipo.</p>
+        <p class="entrada">Sistema contable para copropiedades sometidas al régimen de propiedad horizontal (Ley 675 de 2001). Integra la causación de cuotas, el recaudo, la cartera, los egresos con retención en la fuente, los estados financieros y la información exógena, y permite administrar varias copropiedades desde un mismo equipo.</p>
         <ul class="rasgos">
-          <li><h3>Recaudo con el teclado</h3><p>Se escribe el inmueble y aparece la deuda; F2 pone el total y Enter graba. Liquida intereses de mora y descuentos por pronto pago, y deja listo el recibo.</p></li>
-          <li><h3>Asistente que lee documentos</h3><p>Facturas, extractos bancarios y actas pasan por Gemini y vuelven como registros para revisar. Nada se graba sin confirmación.</p></li>
-          <li><h3>Datos históricos</h3><p>Importa plan de cuentas, terceros, inmuebles, cartera y comprobantes de años anteriores, con los saldos cuadrados al centavo.</p></li>
-          <li><h3>Licencias y respaldos</h3><p>Licencias firmadas con Ed25519 y atadas al equipo, actualizaciones con vuelta atrás automática y respaldo diario de cada copropiedad.</p></li>
-          <li><h3>Probado pantalla por pantalla</h3><p>Las pruebas automáticas con Playwright recorren 598 pantallas del programa sin una falla.</p></li>
+          <li><h3>Recaudo ágil</h3><p>El registro de pagos se realiza por completo desde el teclado: al digitar el inmueble se muestra su saldo, F2 aplica el valor total y Enter registra el pago. Liquida intereses de mora y descuentos por pronto pago, y genera el recibo correspondiente.</p></li>
+          <li><h3>Asistente documental</h3><p>Procesa facturas, extractos bancarios y actas mediante Gemini y los convierte en registros contables sujetos a revisión. Ninguna operación se registra sin la confirmación del usuario.</p></li>
+          <li><h3>Migración de información histórica</h3><p>Importa el plan de cuentas, los terceros, los inmuebles, la cartera y los comprobantes de vigencias anteriores, con saldos conciliados al centavo.</p></li>
+          <li><h3>Licenciamiento y respaldo</h3><p>Licencias firmadas digitalmente con Ed25519 y vinculadas al equipo, actualizaciones con reversión automática y copias de seguridad diarias de cada copropiedad.</p></li>
+          <li><h3>Control de calidad</h3><p>Las pruebas automatizadas con Playwright recorren las 598 pantallas del sistema sin registrar fallas.</p></li>
         </ul>
       </div>
 
       <div class="galeria">
-        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-sencillo.webp" alt="Inicio de Aurora en modo sencillo" width="1600" height="1000" loading="lazy"></div><figcaption>Modo sencillo: las tareas del día en lenguaje llano.</figcaption></figure>
-        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-edades.webp" alt="Cartera por edades" width="1600" height="1000" loading="lazy"></div><figcaption>Cartera por edades, con deterioro.</figcaption></figure>
-        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-balance.webp" alt="Balance de prueba en tema oscuro" width="1600" height="1000" loading="lazy"></div><figcaption>Balance de prueba, en tema oscuro.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-sencillo.webp" alt="Inicio de Aurora en modo sencillo" width="1600" height="1000" loading="lazy"></div><figcaption>Modo simplificado: las tareas del día en lenguaje sencillo.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-edades.webp" alt="Cartera por edades" width="1600" height="1000" loading="lazy"></div><figcaption>Informe de cartera por edades, con cálculo de deterioro.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-balance.webp" alt="Balance de prueba en tema oscuro" width="1600" height="1000" loading="lazy"></div><figcaption>Balance de prueba en tema oscuro.</figcaption></figure>
       </div>
 
       <div class="licencia">
-        <p>¿Administras un conjunto o llevas su contabilidad? Te hago una demostración con una copropiedad de prueba o te cuento cómo funcionan las licencias.</p>
-        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Aurora">Escribir sobre Aurora <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+        <p>Aurora está disponible para administraciones de copropiedades y firmas contables. Escríbame para agendar una demostración con una copropiedad de prueba o conocer las condiciones de licenciamiento.</p>
+        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Aurora">Solicitar información <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
       </div>
     </div>
   </section>
@@ -392,18 +392,18 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
     </div>
     <div class="caja">
       <div class="cab">
-        <p class="entrada" style="max-width:30ch">Un astronauta con jetpack cruza una estación espacial llena de trampas mientras se le acaba el oxígeno, que también es su vida.</p>
+        <p class="entrada" style="max-width:36ch">Videojuego de plataformas en 3D en el que un astronauta equipado con un jetpack debe atravesar una estación espacial llena de obstáculos antes de agotar su oxígeno, que también representa su vida.</p>
         <dl class="ficha">
-          <div><dt>Equipo</dt><dd>Proyecto de concurso. Hice todo salvo el diseño del personaje.</dd></div>
+          <div><dt>Participación</dt><dd>Proyecto desarrollado en equipo para un concurso. Fui responsable de todo el desarrollo, salvo el diseño del personaje.</dd></div>
           <div><dt>Motor</dt><dd>Unity 6, compilado para WebGL</dd></div>
-          <div><dt>Hecho con</dt><dd>C#, shader toon, Maya y Git LFS</dd></div>
+          <div><dt>Tecnologías</dt><dd>C#, shader toon, Maya y Git LFS</dd></div>
         </dl>
       </div>
 
       <ul class="rasgos tres">
-        <li><h3>Mecánicas</h3><p>Salto doble con jetpack, linterna en el casco, puntos de control, rodillos, barredoras y pinchos retráctiles, y una torre vertical al final.</p></li>
-        <li><h3>Interfaz en el visor</h3><p>Oxígeno y combustible dibujados en el casco y en el jetpack, con un holograma que enseña los controles dentro del nivel.</p></li>
-        <li><h3>Cierre</h3><p>Menú principal, cinemática final con cápsula de escape, música y sonidos del jugador. Compilación web desde la línea de comandos.</p></li>
+        <li><h3>Mecánicas</h3><p>Doble salto con jetpack, linterna en el casco, puntos de control, rodillos, barredoras, pinchos retráctiles y una torre de ascenso vertical como desafío final.</p></li>
+        <li><h3>Interfaz integrada</h3><p>Los niveles de oxígeno y combustible se muestran en el visor del casco y en el propio jetpack; un holograma dentro del nivel enseña los controles.</p></li>
+        <li><h3>Producción</h3><p>Menú principal, cinemática final con cápsula de escape, música y efectos de sonido. Compilación para la web con WebGL, automatizada desde la línea de comandos.</p></li>
       </ul>
 
       <div class="mosaico">
@@ -429,7 +429,7 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
       <div class="bloque">
         <h3>Experiencia</h3>
         <div class="entradas">
-          <div class="item"><b>Desarrollador autónomo</b><span class="fecha">ago. – sept. 2026</span><span class="org">Nieto y Parra Abogados Ltda. · Bucaramanga, remoto</span><p>Programa para la gestión de procesos jurídicos, pensado para administrar varios clientes y automatizar el registro de datos. Es el Gestor de Procesos de esta página.</p></div>
+          <div class="item"><b>Desarrollador autónomo</b><span class="fecha">ago. – sept. 2026</span><span class="org">Nieto y Parra Abogados Ltda. · Bucaramanga, remoto</span><p>Diseño y desarrollo de una plataforma para la gestión de procesos judiciales, orientada a la administración de múltiples clientes y a la automatización del registro de información. Corresponde al Gestor de Procesos presentado en esta página.</p></div>
           <div class="item"><b>Traductor autónomo</b><span class="fecha">feb. – mar. 2025</span><span class="org">Alderon Games · Australia, remoto</span><p>Localización del videojuego Path of Titans del inglés al español latinoamericano.</p></div>
         </div>
       </div>
@@ -456,13 +456,13 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
       </div>
 
       <div class="bloque">
-        <h3>Herramientas</h3>
-        <p class="texto-plano">JavaScript, Node.js y Electron; Kotlin con Jetpack Compose; C# y Unity; Python; SQL y Supabase; Rust; APIs de IA como Gemini; pruebas con Playwright; Git y GitHub; modelado 3D en Maya.</p>
+        <h3>Competencias técnicas</h3>
+        <p class="texto-plano">JavaScript, Node.js y Electron; Kotlin con Jetpack Compose; C# y Unity; Python; SQL y Supabase; Rust; integración de APIs de inteligencia artificial como Gemini; pruebas automatizadas con Playwright; control de versiones con Git y GitHub; modelado 3D en Maya.</p>
       </div>
 
       <div class="bloque">
         <h3>Idiomas</h3>
-        <p class="texto-plano">Español nativo e inglés bilingüe. He trabajado como traductor del inglés al español.</p>
+        <p class="texto-plano">Español (nativo) e inglés (bilingüe), con experiencia profesional en traducción del inglés al español.</p>
       </div>
     </div>
   </section>
@@ -487,8 +487,8 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
 
 <footer class="contacto" id="contacto">
   <div class="caja">
-    <h2>Escríbeme</h2>
-    <p class="para">Para licencias del Gestor de Procesos o de Aurora, una demostración, o si quieres trabajar conmigo.</p>
+    <h2>Contacto</h2>
+    <p class="para">Para solicitar una licencia del Gestor de Procesos o de Aurora, agendar una demostración o conversar sobre oportunidades laborales.</p>
     <a class="correo" href="mailto:jupa.nipa2004@gmail.com">jupa.nipa2004@gmail.com</a>
     <div class="acciones">
       <button class="copiar" type="button" id="copiar">Copiar el correo</button>
