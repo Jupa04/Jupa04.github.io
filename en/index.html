@@ -176,6 +176,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 @media(max-width:760px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.mosaico figure{grid-column:auto!important;grid-row:auto!important;aspect-ratio:1/1}.mosaico .m1{grid-column:1/-1!important;aspect-ratio:16/10}.mosaico figcaption{opacity:1;transform:none}}
 .juego .enlace{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-weight:700;text-decoration:none;border-bottom:1px solid;padding-bottom:3px}
 .juego .enlace:hover{color:var(--naranja)}
+.juego .enlace + .enlace{margin-left:28px}
 
 /* trayectoria */
 .tray{background:var(--papel);padding:clamp(70px,10vw,150px) 0 clamp(90px,10vw,160px)}
@@ -416,6 +417,7 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
         <figure class="m7" data-zoom tabindex="0"><img src="../img/cc-estacion.webp" alt="The station from outside" width="1280" height="720" loading="lazy"><figcaption>The station from outside</figcaption></figure>
       </div>
 
+      <a class="enlace" href="/critical-condition/">Play in the browser <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg></a>
       <a class="enlace" href="https://github.com/Jupa04/Critical-Condition" target="_blank" rel="noopener">See the code on GitHub <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
     </div>
   </section>
