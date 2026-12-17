@@ -11,6 +11,8 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0b0c0f">
+<link rel="alternate" hreflang="es" href="https://jupa04.github.io/">
+<link rel="alternate" hreflang="en" href="https://jupa04.github.io/en/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
@@ -39,7 +41,9 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 .barra.oculta{transform:translateY(-100%)}
 .barra .caja{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
 .barra .nombre{font-weight:700;text-decoration:none;letter-spacing:-.01em}
-.barra nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
+.barra nav a[hreflang]{color:#f2f1ec;border:1px solid rgba(255,255,255,.3);border-radius:99px;padding:3px 11px;margin:-4px 0}
+.barra nav a[hreflang]:hover{border-color:#fff}
+.barra nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,32px);font-size:15px}
 .barra nav a{text-decoration:none;color:#9b9a94;transition:color .2s}
 .barra nav a:hover{color:#fff}
 @media(max-width:620px){.barra nav a.opc{display:none}}
@@ -202,7 +206,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:100;op
 /* contacto */
 .contacto{background:var(--cobalto);color:#fff;padding:clamp(70px,10vw,150px) 0 40px}
 .contacto p.para{font-size:clamp(18px,1.7vw,22px);max-width:40ch;margin:0 0 clamp(26px,4vw,44px);color:rgba(255,255,255,.82)}
-.correo{display:inline-block;font-weight:800;font-size:clamp(26px,6.4vw,100px);letter-spacing:-.05em;line-height:1.05;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;padding-bottom:6px;transition:background-size .6s var(--ease)}
+.correo{display:inline-block;font-weight:800;font-size:clamp(19px,5.9vw,84px);letter-spacing:-.05em;line-height:1.05;text-decoration:none;white-space:nowrap;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;padding-bottom:6px;transition:background-size .6s var(--ease)}
 .correo:hover{background-size:100% 3px}
 .acciones{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:26px;font-weight:600}
 .copiar{font:600 15px "Schibsted Grotesk",sans-serif;background:#fff;border:0;color:var(--cobalto);border-radius:99px;padding:9px 16px;cursor:pointer}
@@ -242,6 +246,7 @@ dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;
       <a class="opc" href="#proyectos">Proyectos</a>
       <a class="opc" href="#trayectoria">Trayectoria</a>
       <a href="#contacto">Contacto</a>
+      <a href="en/" hreflang="en" lang="en">English</a>
     </nav>
   </div>
 </header>
