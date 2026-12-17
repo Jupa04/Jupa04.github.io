@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juan Pablo Nieto Parra</title>
+<meta name="description" content="Juan Pablo Nieto Parra, estudiante de Ingeniería de Software. Gestor de Procesos para despachos de abogados, Aurora para la contabilidad de conjuntos residenciales y el videojuego Critical Condition.">
+<meta property="og:title" content="Juan Pablo Nieto Parra">
+<meta property="og:description" content="Gestor de Procesos, Aurora y Critical Condition.">
+<meta property="og:image" content="https://jupa04.github.io/img/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f3f0e9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..900;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --papel:#f3f0e9;--papel2:#ebe6db;--tinta:#17160f;--gris:#6b665b;--linea:#d6cfbf;
+  --oro:#b07a12;--verde:#1d4a37;--naranja:#e4572e;--noche:#0c0d10;
+  --ancho:1320px;--m:clamp(20px,4.2vw,60px);
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papel);color:var(--tinta);font:400 17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;height:auto;display:block}
+a{color:inherit}
+::selection{background:var(--tinta);color:var(--papel)}
+.caja{max-width:var(--ancho);margin:0 auto;padding:0 var(--m)}
+.salto{position:absolute;left:-999px;top:8px;background:var(--tinta);color:var(--papel);padding:8px 14px;z-index:99}
+.salto:focus{left:8px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+/* barra */
+.barra{position:sticky;top:0;z-index:40;background:rgba(243,240,233,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
+.barra.con-borde{border-color:var(--linea)}
+.barra.oculta{transform:translateY(-100%)}
+.barra .caja{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
+.barra .nombre{font-weight:700;text-decoration:none;letter-spacing:-.01em}
+.barra nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
+.barra nav a{text-decoration:none;color:var(--gris);transition:color .2s}
+.barra nav a:hover{color:var(--tinta)}
+@media(max-width:620px){.barra nav a.opc{display:none}}
+
+/* portada */
+.portada{padding:clamp(56px,10vw,140px) 0 clamp(40px,6vw,80px)}
+.lugar{font-size:15px;color:var(--gris);margin:0 0 clamp(18px,3vw,34px)}
+.portada h1{font-weight:800;font-size:clamp(54px,11.2vw,172px);line-height:.86;letter-spacing:-.055em;margin:0}
+.portada h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+.portada h1 .l span{display:inline-block}
+.portada-pie{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);margin-top:clamp(36px,6vw,80px);padding-top:22px;border-top:1px solid var(--tinta)}
+.portada-pie .rol{font-weight:600;font-size:clamp(18px,1.6vw,21px);line-height:1.35;margin:0;max-width:22ch}
+.portada-pie p.intro{margin:0;font-size:clamp(18px,1.6vw,22px);line-height:1.5;max-width:38em;text-wrap:pretty}
+.portada-pie .enlaces{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px;font-weight:600}
+@media(max-width:780px){.portada-pie{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:no-preference){
+  .portada h1 .l span{animation:sube 1s var(--ease) both}
+  .portada h1 .l:nth-child(2) span{animation-delay:.09s}
+  .portada .lugar,.portada-pie{animation:aparece .9s .35s var(--ease) both}
+  @keyframes sube{from{transform:translateY(105%)}}
+  @keyframes aparece{from{opacity:0;transform:translateY(14px)}}
+}
+
+/* índice */
+.indice{padding-bottom:clamp(60px,9vw,130px)}
+.indice h2,.rotulo{font-size:15px;font-weight:600;color:var(--gris);margin:0 0 14px;letter-spacing:0}
+.filas{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta)}
+.filas li{border-bottom:1px solid var(--linea)}
+.filas a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:baseline;gap:clamp(14px,3vw,48px);padding:clamp(16px,2.4vw,28px) 0;text-decoration:none;transition:color .3s,padding .45s var(--ease)}
+.filas .t{font-weight:700;font-size:clamp(30px,5.2vw,74px);letter-spacing:-.04em;line-height:1}
+.filas .d{color:var(--gris);font-size:15px;text-align:right}
+.filas .a{font-size:15px;color:var(--gris)}
+.filas:hover a{color:#a8a294}
+.filas a:hover,.filas a:focus-visible{color:var(--tinta);padding-left:clamp(0px,1.6vw,22px)}
+@media(max-width:700px){.filas a{grid-template-columns:minmax(0,1fr) auto}.filas .d{grid-column:1/-1;text-align:left;order:3}}
+.flota{position:fixed;left:0;top:0;width:min(30vw,420px);aspect-ratio:16/10;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .4s var(--ease);overflow:hidden;border-radius:4px;box-shadow:0 24px 60px -20px rgba(0,0,0,.45)}
+.flota.ve{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.flota img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;opacity:0;transition:opacity .25s}
+.flota img.ve{opacity:1}
+@media (hover:none),(max-width:900px){.flota{display:none}}
+
+/* proyectos */
+.caso{padding:clamp(70px,10vw,150px) 0 clamp(60px,8vw,120px);border-top:1px solid var(--tinta)}
+.cab{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(30px,4.5vw,60px)}
+.cab h2{font-weight:800;font-size:clamp(46px,8.4vw,128px);line-height:.88;letter-spacing:-.055em;margin:0}
+.cab .rotulo{margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.cab .rotulo i{width:10px;height:10px;border-radius:50%;background:var(--acento);display:inline-block}
+.ficha{margin:0;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--tinta)}
+.ficha div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--linea);font-size:15px}
+.ficha dt{color:var(--gris)}
+.ficha dd{margin:0}
+@media(max-width:860px){.cab{grid-template-columns:minmax(0,1fr)}}
+
+.demo{margin:0}
+.marco{position:relative;background:#111;border-radius:6px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(23,22,15,.5),0 0 0 1px rgba(23,22,15,.12)}
+.marco video{width:100%;aspect-ratio:16/10;object-fit:cover;background:#111}
+.pausa{position:absolute;right:14px;bottom:14px;border:0;border-radius:99px;background:rgba(15,15,12,.72);color:#fff;font:600 13px/1 "Schibsted Grotesk",sans-serif;padding:9px 14px;cursor:pointer;backdrop-filter:blur(6px);display:flex;gap:8px;align-items:center}
+.pausa[hidden]{display:none}
+.pausa:hover{background:rgba(15,15,12,.9)}
+.pausa svg{width:11px;height:11px}
+.demo figcaption,.galeria figcaption{font-size:14px;color:var(--gris);margin-top:12px;max-width:62ch}
+.avance{position:absolute;left:0;bottom:0;height:3px;background:var(--acento);width:0}
+
+.cuerpo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);margin-top:clamp(50px,7vw,100px)}
+.entrada{font-size:clamp(21px,2.1vw,28px);line-height:1.32;letter-spacing:-.015em;margin:0;text-wrap:pretty}
+.rasgos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,44px)}
+.rasgos li{border-top:1px solid var(--tinta);padding:14px 0 26px}
+.rasgos h3{font-size:17px;font-weight:700;margin:0 0 6px;letter-spacing:-.01em}
+.rasgos p{margin:0;color:#3d3a33;font-size:15.5px;line-height:1.55}
+.rasgos.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:860px){.cuerpo{grid-template-columns:minmax(0,1fr)}.rasgos.tres{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.rasgos{grid-template-columns:minmax(0,1fr)}}
+
+.galeria{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,22px);margin-top:clamp(40px,6vw,80px)}
+.galeria figure,.mosaico figure{margin:0;cursor:zoom-in}
+.galeria .im{overflow:hidden;border-radius:4px;box-shadow:0 0 0 1px rgba(23,22,15,.12);background:var(--papel2)}
+.galeria img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s var(--ease)}
+.galeria figure:hover img{transform:scale(1.035)}
+@media(max-width:760px){.galeria{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin-right:calc(var(--m) * -1);padding-right:var(--m)}.galeria figure{scroll-snap-align:start}}
+
+.licencia{margin-top:clamp(44px,6vw,80px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px 40px;padding:clamp(20px,2.6vw,30px) clamp(20px,2.6vw,34px);background:var(--papel2);border-radius:6px}
+.licencia p{margin:0;font-size:clamp(17px,1.5vw,19px);max-width:46ch}
+.boton{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;font-size:15px;background:var(--tinta);color:var(--papel);padding:13px 20px;border-radius:99px;transition:gap .3s var(--ease),background .2s}
+.boton:hover{gap:16px;background:var(--acento)}
+.boton svg{width:14px;height:14px}
+
+/* juego */
+.juego{background:var(--noche);color:#ecebe6;--acento:var(--naranja);--linea:#2a2b30;border-top:0;padding-top:0}
+.juego .ficha dt,.juego figcaption{color:#8f8d86}
+.juego .ficha{border-color:#ecebe6}
+.juego .rasgos li{border-color:#ecebe6}
+.juego .rasgos p{color:#b9b7af}
+.juego .cab{align-items:start}
+.cartel{position:relative;height:clamp(380px,62vw,820px);overflow:hidden;margin-bottom:clamp(50px,7vw,100px)}
+.cartel img{position:absolute;inset:-8% 0;width:100%;height:116%;max-width:none;object-fit:cover}
+.cartel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,13,16,0) 45%,var(--noche))}
+.cartel .caja{position:relative;z-index:1;height:100%;display:flex;align-items:flex-end}
+.cartel h2{font-weight:800;font-size:clamp(50px,10vw,156px);line-height:.86;letter-spacing:-.055em;margin:0;color:#fff}
+.mosaico{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:clamp(52px,6.6vw,92px);gap:clamp(10px,1.4vw,18px);margin-top:clamp(40px,6vw,80px)}
+.mosaico figure{position:relative;overflow:hidden;border-radius:4px;background:#16171b}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.mosaico figure:hover img{transform:scale(1.04)}
+.mosaico figcaption{position:absolute;left:0;right:0;bottom:0;margin:0;padding:28px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.75));color:#eee;font-size:13px;opacity:0;transform:translateY(6px);transition:.35s var(--ease)}
+.mosaico figure:hover figcaption,.mosaico figure:focus-visible figcaption{opacity:1;transform:none}
+.m1{grid-column:1/9;grid-row:1/6}.m2{grid-column:9/13;grid-row:1/9}.m3{grid-column:1/5;grid-row:6/9}.m4{grid-column:5/9;grid-row:6/9}
+.m5{grid-column:9/13;grid-row:9/13}.m6{grid-column:1/5;grid-row:9/13}.m7{grid-column:5/9;grid-row:9/13}
+@media(max-width:760px){.mosaico{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto}.mosaico figure{grid-column:auto!important;grid-row:auto!important;aspect-ratio:1/1}.mosaico .m1{grid-column:1/-1!important;aspect-ratio:16/10}.mosaico figcaption{opacity:1;transform:none}}
+.juego .enlace{display:inline-flex;gap:10px;align-items:center;margin-top:28px;font-weight:700;text-decoration:none;border-bottom:1px solid;padding-bottom:3px}
+.juego .enlace:hover{color:var(--naranja)}
+
+/* trayectoria */
+.tray{padding:clamp(70px,10vw,150px) 0;border-top:1px solid var(--tinta)}
+.tray>.caja>h2,.otros h2,.contacto h2{font-weight:800;font-size:clamp(42px,6.4vw,96px);line-height:.9;letter-spacing:-.05em;margin:0 0 clamp(36px,5vw,70px)}
+.bloque{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(16px,4vw,60px);border-top:1px solid var(--tinta);padding:18px 0 clamp(28px,4vw,52px)}
+.bloque>h3{margin:0;font-size:15px;font-weight:600;color:var(--gris)}
+.entradas{display:grid;gap:22px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px}
+.item b{font-weight:700;font-size:18px;letter-spacing:-.01em}
+.item .org{color:var(--gris);grid-column:1}
+.item .fecha{grid-column:2;grid-row:1;color:var(--gris);font-size:15px;text-align:right;white-space:nowrap}
+.item p{grid-column:1/-1;margin:6px 0 0;max-width:62ch;color:#3d3a33}
+.certs{list-style:none;margin:0;padding:0}
+.certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:12px 0;border-bottom:1px solid var(--linea)}
+.certs li:first-child{padding-top:0}
+.certs span{color:var(--gris);font-size:15px;text-align:right}
+.texto-plano{margin:0;font-size:18px;line-height:1.6;max-width:60ch}
+@media(max-width:760px){.bloque{grid-template-columns:minmax(0,1fr)}.item,.certs li{grid-template-columns:minmax(0,1fr)}.item .fecha{grid-column:1;grid-row:auto;text-align:left}.certs span{text-align:left}}
+
+/* otros */
+.otros{padding:clamp(60px,8vw,120px) 0;border-top:1px solid var(--tinta)}
+.repos{list-style:none;margin:0;padding:0;border-top:1px solid var(--tinta);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,4vw,60px)}
+.repos a{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--linea);text-decoration:none;transition:padding .4s var(--ease)}
+.repos a:hover{padding-left:10px}
+.repos b{font-weight:600}
+.repos span{color:var(--gris);font-size:14px}
+@media(max-width:760px){.repos{grid-template-columns:minmax(0,1fr)}}
+
+/* contacto */
+.contacto{background:var(--tinta);color:var(--papel);padding:clamp(70px,10vw,150px) 0 40px}
+.contacto p.para{font-size:clamp(18px,1.7vw,22px);max-width:40ch;margin:0 0 clamp(26px,4vw,44px);color:#d9d5ca}
+.correo{display:inline-block;font-weight:800;font-size:clamp(26px,6.4vw,100px);letter-spacing:-.05em;line-height:1.05;text-decoration:none;overflow-wrap:anywhere;background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;padding-bottom:6px;transition:background-size .6s var(--ease)}
+.correo:hover{background-size:100% 3px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;margin-top:26px;font-weight:600}
+.copiar{font:600 15px "Schibsted Grotesk",sans-serif;background:none;border:1px solid #57544b;color:var(--papel);border-radius:99px;padding:9px 16px;cursor:pointer}
+.copiar:hover{border-color:var(--papel)}
+.acciones a{text-decoration:none;border-bottom:1px solid #57544b;padding-bottom:2px}
+.acciones a:hover{border-color:var(--papel)}
+.pie{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:clamp(70px,10vw,140px);padding-top:18px;border-top:1px solid #34322b;font-size:14px;color:#8f8b80}
+
+/* lupa */
+dialog.lupa{border:0;padding:0;background:transparent;max-width:min(94vw,1700px);max-height:92vh;overflow:visible}
+dialog.lupa::backdrop{background:rgba(10,10,8,.86);backdrop-filter:blur(4px)}
+dialog.lupa img{max-height:84vh;width:auto;margin:0 auto;border-radius:4px}
+dialog.lupa p{color:#ddd;text-align:center;margin:12px 0 0;font-size:14px}
+dialog.lupa button{position:absolute;top:-40px;right:0;background:none;border:0;color:#fff;font:600 15px "Schibsted Grotesk",sans-serif;cursor:pointer}
+
+/* movimiento ligado al scroll, solo si el navegador lo soporta */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .cab h2,.tray>.caja>h2,.otros h2{animation:titulo linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    @keyframes titulo{from{transform:translateY(40px)}}
+    .galeria .im,.mosaico figure,.marco{animation:abre linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    @keyframes abre{from{clip-path:inset(10% 5% 0 5% round 6px);transform:translateY(30px)}to{clip-path:inset(0 0 0 0 round 6px)}}
+    .cartel img{animation:paralaje linear both;animation-timeline:view()}
+    @keyframes paralaje{from{transform:translateY(-6%)}to{transform:translateY(6%)}}
+  }
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="salto" href="#contenido">Saltar al contenido</a>
+
+<header class="barra" id="barra">
+  <div class="caja">
+    <a class="nombre" href="#">Juan Pablo Nieto Parra</a>
+    <nav aria-label="Secciones">
+      <a class="opc" href="#proyectos">Proyectos</a>
+      <a class="opc" href="#trayectoria">Trayectoria</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="portada">
+    <div class="caja">
+      <p class="lugar">Bucaramanga, Colombia · Madison, Dakota del Sur</p>
+      <h1><span class="l"><span>Juan Pablo</span></span><span class="l"><span>Nieto Parra</span></span></h1>
+      <div class="portada-pie">
+        <p class="rol">Estudiante de Ingeniería de Software en Dakota State University</p>
+        <div>
+          <p class="intro">Escribo programas que la gente usa para trabajar. Un despacho de abogados de Bucaramanga lleva sus procesos en el gestor que hice, en el computador y en el celular. Aurora lleva la contabilidad de conjuntos residenciales. Y con un equipo hice Critical Condition, un juego de plataformas en Unity.</p>
+          <div class="enlaces">
+            <a href="https://github.com/Jupa04" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/juan-pablo-nieto-parra-b1865b21b/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="mailto:jupa.nipa2004@gmail.com">jupa.nipa2004@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="indice" id="proyectos" aria-labelledby="t-proy">
+    <div class="caja">
+      <h2 id="t-proy">Proyectos</h2>
+      <ul class="filas">
+        <li><a href="#gestor" data-img="img/gestor-panel.webp"><span class="t">Gestor de Procesos</span><span class="d">Software jurídico, Windows y Android</span><span class="a">2026</span></a></li>
+        <li><a href="#aurora" data-img="img/aurora-recaudo.webp"><span class="t">Aurora</span><span class="d">Contabilidad de propiedad horizontal</span><span class="a">2026</span></a></li>
+        <li><a href="#juego" data-img="img/cc-juego.webp"><span class="t">Critical Condition</span><span class="d">Videojuego 3D en Unity</span><span class="a">2026</span></a></li>
+      </ul>
+    </div>
+    <div class="flota" id="flota" aria-hidden="true"></div>
+  </section>
+
+  <!-- Gestor -->
+  <section class="caso" id="gestor" style="--acento:var(--oro)">
+    <div class="caja">
+      <div class="cab">
+        <div>
+          <p class="rotulo"><i></i>Software jurídico</p>
+          <h2>Gestor de<br>Procesos</h2>
+        </div>
+        <dl class="ficha">
+          <div><dt>Para</dt><dd>Nieto y Parra Abogados, en uso desde 2026</dd></div>
+          <div><dt>Plataformas</dt><dd>Windows y Android, sincronizados</dd></div>
+          <div><dt>Hecho con</dt><dd>JavaScript, Electron, Kotlin, Jetpack Compose, Room, Hilt, Supabase, API de Gemini, Rust y Tauri</dd></div>
+        </dl>
+      </div>
+
+      <figure class="demo">
+        <div class="marco">
+          <video muted loop playsinline preload="none" poster="video/gestor-demo.webp" aria-label="Demostración del Gestor de Procesos">
+            <source src="video/gestor-demo.webm" type="video/webm">
+          </video>
+          <button class="pausa" type="button" hidden></button>
+          <span class="avance"></span>
+        </div>
+        <figcaption>Buscar un proceso, revisar sus actuaciones, pasar una novedad de la Rama Judicial al expediente y contar un término en días hábiles. Datos de demostración.</figcaption>
+      </figure>
+
+      <div class="cuerpo">
+        <p class="entrada">Reúne los procesos, clientes, actuaciones, vencimientos y tareas del despacho en un programa de Windows y una app de Android que trabajan sobre los mismos datos.</p>
+        <ul class="rasgos">
+          <li><h3>Vigilancia de procesos</h3><p>Revisa los procesos en la Consulta Nacional Unificada y deja las actuaciones nuevas en una bandeja. Nada entra al expediente hasta que el abogado lo aprueba.</p></li>
+          <li><h3>Lectura de documentos con IA</h3><p>Lee demandas, autos y memoriales con la API de Gemini, propone la ficha del proceso y reconoce cuál de las partes es cliente, sin enviar la lista de clientes al modelo.</p></li>
+          <li><h3>Términos en días hábiles</h3><p>Cuenta plazos con los festivos colombianos, incluidos los que se mueven con la Pascua, y muestra qué días excluyó para que el abogado verifique la cuenta.</p></li>
+          <li><h3>Sincronización</h3><p>Servidor en Supabase con verificación en dos pasos. En Android la base va cifrada con SQLCipher; si dos personas editan lo mismo, el programa muestra las dos versiones.</p></li>
+          <li><h3>Actualizaciones firmadas</h3><p>Cada paquete se verifica con SHA-256 antes de instalarse. Si una versión no arranca, el programa vuelve solo a la anterior.</p></li>
+        </ul>
+      </div>
+
+      <div class="galeria">
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-expediente.webp" alt="Expediente de un proceso" width="1600" height="1000" loading="lazy"></div><figcaption>Expediente: datos del proceso, partes, cuantía y última actuación.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-novedades.webp" alt="Bandeja de novedades de la Rama Judicial" width="1600" height="1000" loading="lazy"></div><figcaption>Novedades de la Rama Judicial, esperando revisión.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/gestor-agenda.webp" alt="Agenda mensual de vencimientos" width="1600" height="1000" loading="lazy"></div><figcaption>Agenda de vencimientos del mes.</figcaption></figure>
+      </div>
+
+      <div class="licencia">
+        <p>¿Tienes un despacho y quieres verlo funcionando con tus procesos? Te muestro el programa o te cuento cómo funcionan las licencias.</p>
+        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Gestor%20de%20Procesos">Escribir sobre el Gestor <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Aurora -->
+  <section class="caso" id="aurora" style="--acento:var(--verde)">
+    <div class="caja">
+      <div class="cab">
+        <div>
+          <p class="rotulo"><i></i>Contabilidad de propiedad horizontal</p>
+          <h2>Aurora</h2>
+        </div>
+        <dl class="ficha">
+          <div><dt>Para</dt><dd>Administradores y contadores de conjuntos residenciales</dd></div>
+          <div><dt>Plataforma</dt><dd>Windows, funciona sin internet</dd></div>
+          <div><dt>Hecho con</dt><dd>JavaScript, Electron, esbuild, SheetJS, API de Gemini, Playwright y Node.js</dd></div>
+        </dl>
+      </div>
+
+      <figure class="demo">
+        <div class="marco">
+          <video muted loop playsinline preload="none" poster="video/aurora-demo.webp" aria-label="Demostración de Aurora">
+            <source src="video/aurora-demo.webm" type="video/webm">
+          </video>
+          <button class="pausa" type="button" hidden></button>
+          <span class="avance"></span>
+        </div>
+        <figcaption>Registrar el pago de un apartamento con el teclado y revisar la cartera por edades, el estado de resultados y el balance de prueba. Copropiedad ficticia.</figcaption>
+      </figure>
+
+      <div class="cuerpo">
+        <p class="entrada">Contabilidad para conjuntos y edificios en Colombia, según la Ley 675 de 2001: cuotas, recaudos, cartera, egresos con retención, estados financieros e información exógena, para varias copropiedades en el mismo equipo.</p>
+        <ul class="rasgos">
+          <li><h3>Recaudo con el teclado</h3><p>Se escribe el inmueble y aparece la deuda; F2 pone el total y Enter graba. Liquida intereses de mora y descuentos por pronto pago, y deja listo el recibo.</p></li>
+          <li><h3>Asistente que lee documentos</h3><p>Facturas, extractos bancarios y actas pasan por Gemini y vuelven como registros para revisar. Nada se graba sin confirmación.</p></li>
+          <li><h3>Datos históricos</h3><p>Importa plan de cuentas, terceros, inmuebles, cartera y comprobantes de años anteriores, con los saldos cuadrados al centavo.</p></li>
+          <li><h3>Licencias y respaldos</h3><p>Licencias firmadas con Ed25519 y atadas al equipo, actualizaciones con vuelta atrás automática y respaldo diario de cada copropiedad.</p></li>
+          <li><h3>Probado pantalla por pantalla</h3><p>Las pruebas automáticas con Playwright recorren 598 pantallas del programa sin una falla.</p></li>
+        </ul>
+      </div>
+
+      <div class="galeria">
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-sencillo.webp" alt="Inicio de Aurora en modo sencillo" width="1600" height="1000" loading="lazy"></div><figcaption>Modo sencillo: las tareas del día en lenguaje llano.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-edades.webp" alt="Cartera por edades" width="1600" height="1000" loading="lazy"></div><figcaption>Cartera por edades, con deterioro.</figcaption></figure>
+        <figure data-zoom tabindex="0"><div class="im"><img src="img/aurora-balance.webp" alt="Balance de prueba en tema oscuro" width="1600" height="1000" loading="lazy"></div><figcaption>Balance de prueba, en tema oscuro.</figcaption></figure>
+      </div>
+
+      <div class="licencia">
+        <p>¿Administras un conjunto o llevas su contabilidad? Te hago una demostración con una copropiedad de prueba o te cuento cómo funcionan las licencias.</p>
+        <a class="boton" href="mailto:jupa.nipa2004@gmail.com?subject=Aurora">Escribir sobre Aurora <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Juego -->
+  <section class="caso juego" id="juego">
+    <div class="cartel">
+      <img src="img/cc-escenario.webp" alt="La estación espacial de Critical Condition sobre la Tierra" width="1920" height="1080" loading="lazy">
+      <div class="caja"><h2>Critical<br>Condition</h2></div>
+    </div>
+    <div class="caja">
+      <div class="cab">
+        <p class="entrada" style="max-width:30ch">Un astronauta con jetpack cruza una estación espacial llena de trampas mientras se le acaba el oxígeno, que también es su vida.</p>
+        <dl class="ficha">
+          <div><dt>Equipo</dt><dd>Proyecto de concurso. Hice todo salvo el diseño del personaje.</dd></div>
+          <div><dt>Motor</dt><dd>Unity 6, compilado para WebGL</dd></div>
+          <div><dt>Hecho con</dt><dd>C#, shader toon, Maya y Git LFS</dd></div>
+        </dl>
+      </div>
+
+      <ul class="rasgos tres">
+        <li><h3>Mecánicas</h3><p>Salto doble con jetpack, linterna en el casco, puntos de control, rodillos, barredoras y pinchos retráctiles, y una torre vertical al final.</p></li>
+        <li><h3>Interfaz en el visor</h3><p>Oxígeno y combustible dibujados en el casco y en el jetpack, con un holograma que enseña los controles dentro del nivel.</p></li>
+        <li><h3>Cierre</h3><p>Menú principal, cinemática final con cápsula de escape, música y sonidos del jugador. Compilación web desde la línea de comandos.</p></li>
+      </ul>
+
+      <div class="mosaico">
+        <figure class="m1" data-zoom tabindex="0"><img src="img/cc-juego.webp" alt="El astronauta en la plataforma de salida" width="1600" height="900" loading="lazy"><figcaption>En la plataforma de salida</figcaption></figure>
+        <figure class="m2 alto" data-zoom tabindex="0"><img src="img/cc-portada.webp" alt="Portada del juego" width="900" height="1600" loading="lazy"><figcaption>Portada para el concurso</figcaption></figure>
+        <figure class="m3" data-zoom tabindex="0"><img src="img/cc-holograma.webp" alt="Holograma con los controles" width="1600" height="900" loading="lazy"><figcaption>Holograma con los controles</figcaption></figure>
+        <figure class="m4" data-zoom tabindex="0"><img src="img/cc-plataformas.webp" alt="Plataformas entre asteroides" width="1600" height="900" loading="lazy"><figcaption>Plataformas entre asteroides</figcaption></figure>
+        <figure class="m5 alto" data-zoom tabindex="0"><img src="img/cc-personaje.webp" alt="El personaje con el propulsor encendido" width="900" height="1125" loading="lazy"><figcaption>Animaciones de vuelo con propulsor</figcaption></figure>
+        <figure class="m6" data-zoom tabindex="0"><img src="img/cc-trampas.webp" alt="Rodillo de pinchos" width="1280" height="720" loading="lazy"><figcaption>Rodillo de pinchos</figcaption></figure>
+        <figure class="m7" data-zoom tabindex="0"><img src="img/cc-estacion.webp" alt="La estación vista desde afuera" width="1280" height="720" loading="lazy"><figcaption>La estación vista desde afuera</figcaption></figure>
+      </div>
+
+      <a class="enlace" href="https://github.com/Jupa04/Critical-Condition" target="_blank" rel="noopener">Ver el código en GitHub <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12L12 4M5 4h7v7"/></svg></a>
+    </div>
+  </section>
+
+  <!-- Trayectoria -->
+  <section class="tray" id="trayectoria">
+    <div class="caja">
+      <h2>Trayectoria</h2>
+
+      <div class="bloque">
+        <h3>Experiencia</h3>
+        <div class="entradas">
+          <div class="item"><b>Desarrollador autónomo</b><span class="fecha">ago. – sept. 2026</span><span class="org">Nieto y Parra Abogados Ltda. · Bucaramanga, remoto</span><p>Programa para la gestión de procesos jurídicos, pensado para administrar varios clientes y automatizar el registro de datos. Es el Gestor de Procesos de esta página.</p></div>
+          <div class="item"><b>Traductor autónomo</b><span class="fecha">feb. – mar. 2025</span><span class="org">Alderon Games · Australia, remoto</span><p>Localización del videojuego Path of Titans del inglés al español latinoamericano.</p></div>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>Educación</h3>
+        <div class="entradas">
+          <div class="item"><b>Dakota State University</b><span class="org">Computer Science, Software Engineering (BS)</span></div>
+          <div class="item"><b>Universidad Autónoma de Bucaramanga</b><span class="fecha">feb. 2025 – nov. 2026</span><span class="org">Ingeniería de Sistemas</span></div>
+          <div class="item"><b>Colegio Nuevo Cambridge</b><span class="fecha">2009 – 2022</span><span class="org">Bachiller académico bilingüe, profundización en inglés</span></div>
+        </div>
+      </div>
+
+      <div class="bloque">
+        <h3>Certificaciones</h3>
+        <ul class="certs">
+          <li>AWS Academy Graduate: Machine Learning Foundations<span>Amazon Web Services · nov. 2026</span></li>
+          <li>AWS Academy Graduate: Data Engineering<span>Amazon Web Services · nov. 2026</span></li>
+          <li>Fundamentals of Machine Learning and Artificial Intelligence<span>Amazon Web Services · nov. 2025</span></li>
+          <li>Verified International Academic Qualifications<span>World Education Services · ago. 2026</span></li>
+          <li>Linux Unhatched<span>Cisco · ago. 2026</span></li>
+          <li>JavaScript Essentials 1<span>Cisco · nov. 2025</span></li>
+        </ul>
+      </div>
+
+      <div class="bloque">
+        <h3>Herramientas</h3>
+        <p class="texto-plano">JavaScript, Node.js y Electron; Kotlin con Jetpack Compose; C# y Unity; Python; SQL y Supabase; Rust; APIs de IA como Gemini; pruebas con Playwright; Git y GitHub; modelado 3D en Maya.</p>
+      </div>
+
+      <div class="bloque">
+        <h3>Idiomas</h3>
+        <p class="texto-plano">Español nativo e inglés bilingüe. He trabajado como traductor del inglés al español.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Otros -->
+  <section class="otros" aria-labelledby="t-otros">
+    <div class="caja">
+      <h2 id="t-otros">Más en GitHub</h2>
+      <ul class="repos">
+        <li><a href="https://github.com/Jupa04/Proyecto-Inteligencia-Artificial" target="_blank" rel="noopener"><b>Proyecto de Inteligencia Artificial</b><span>Python</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Jupa04/Streamlit-Clustering-App" target="_blank" rel="noopener"><b>Streamlit Clustering App</b><span>Python</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Jupa04/Retrofit---Inversion-de-dependenciasLibreria-Coil" target="_blank" rel="noopener"><b>Retrofit, inversión de dependencias y Coil</b><span>Kotlin</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Jupa04/FacebookAppUNAB" target="_blank" rel="noopener"><b>Facebook App UNAB</b><span>Kotlin</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Jupa04/InstagramClone" target="_blank" rel="noopener"><b>Instagram Clone</b><span>Kotlin</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Jupa04/NetflixBasicNavigation" target="_blank" rel="noopener"><b>Netflix Basic Navigation</b><span>Kotlin</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Jupa04/NexoEmregencias" target="_blank" rel="noopener"><b>Nexo Emergencias</b><span>HTML</span><span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/Jupa04/Proyecto-final-sustentaci-n-y-c-digo-del-proyecto" target="_blank" rel="noopener"><b>Proyecto final: sustentación y código</b><span>Java</span><span aria-hidden="true">↗</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="contacto" id="contacto">
+  <div class="caja">
+    <h2>Escríbeme</h2>
+    <p class="para">Para licencias del Gestor de Procesos o de Aurora, una demostración, o si quieres trabajar conmigo.</p>
+    <a class="correo" href="mailto:jupa.nipa2004@gmail.com">jupa.nipa2004@gmail.com</a>
+    <div class="acciones">
+      <button class="copiar" type="button" id="copiar">Copiar el correo</button>
+      <a href="https://www.linkedin.com/in/juan-pablo-nieto-parra-b1865b21b/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/Jupa04" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="pie"><span>© <span id="ano">2026</span> Juan Pablo Nieto Parra</span><span>Bucaramanga · Madison</span></div>
+  </div>
+</footer>
+
+<dialog class="lupa" id="lupa" aria-label="Imagen ampliada">
+  <button type="button" id="lupa-cerrar">Cerrar</button>
+  <img alt="">
+  <p></p>
+</dialog>
+
+<script>
+{
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.getElementById('ano').textContent = new Date().getFullYear();
+
+  // barra: borde al bajar, se esconde al bajar y vuelve al subir
+  const barra = document.getElementById('barra');
+  let ultimo = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    barra.classList.toggle('con-borde', y > 8);
+    if (y > 400 && y > ultimo + 4) barra.classList.add('oculta');
+    else if (y < ultimo - 4 || y < 400) barra.classList.remove('oculta');
+    ultimo = y;
+  }, { passive: true });
+
+  // vista previa que sigue el cursor en el índice
+  const flota = document.getElementById('flota');
+  const filas = document.querySelectorAll('.filas a');
+  const imgs = {};
+  filas.forEach(a => {
+    const im = new Image(); im.src = a.dataset.img; im.alt = ''; im.decoding = 'async';
+    flota.appendChild(im); imgs[a.dataset.img] = im;
+  });
+  let mx = 0, my = 0, fx = 0, fy = 0, andando = false;
+  const paso = () => {
+    const k = quieto ? 1 : .16;
+    fx += (mx - fx) * k; fy += (my - fy) * k;
+    flota.style.left = fx + 'px'; flota.style.top = fy + 'px';
+    if (Math.abs(mx - fx) > .5 || Math.abs(my - fy) > .5) requestAnimationFrame(paso); else andando = false;
+  };
+  filas.forEach(a => {
+    a.addEventListener('mouseenter', e => {
+      if (!flota.classList.contains('ve')) { fx = mx = e.clientX + 170; fy = my = e.clientY; paso(); }
+      Object.entries(imgs).forEach(([k, im]) => im.classList.toggle('ve', k === a.dataset.img));
+      flota.classList.add('ve');
+    });
+    a.addEventListener('mousemove', e => { mx = e.clientX + 170; my = e.clientY; if (!andando) { andando = true; requestAnimationFrame(paso); } });
+    a.addEventListener('mouseleave', () => flota.classList.remove('ve'));
+  });
+
+  // videos: se reproducen al verse, con botón de pausa
+  const ICO_P = '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><rect x="1" y="1" width="3.5" height="10"/><rect x="7.5" y="1" width="3.5" height="10"/></svg>';
+  const ICO_R = '<svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>';
+  document.querySelectorAll('.marco').forEach(m => {
+    const v = m.querySelector('video'), b = m.querySelector('.pausa'), linea = m.querySelector('.avance');
+    let pausadoAMano = quieto;
+    const pinta = () => { b.innerHTML = v.paused ? ICO_R + 'Reproducir' : ICO_P + 'Pausar'; };
+    b.hidden = false; pinta();
+    b.addEventListener('click', () => { if (v.paused) { pausadoAMano = false; v.play().catch(() => {}); } else { pausadoAMano = true; v.pause(); } });
+    v.addEventListener('play', pinta); v.addEventListener('pause', pinta);
+    v.addEventListener('timeupdate', () => { if (v.duration) linea.style.width = (v.currentTime / v.duration * 100) + '%'; });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !pausadoAMano) { v.preload = 'auto'; v.play().catch(() => {}); }
+      else if (!e.isIntersecting && !v.paused) v.pause();
+    }, { threshold: .35 }).observe(m);
+  });
+
+  // ampliar imágenes
+  const lupa = document.getElementById('lupa'), lImg = lupa.querySelector('img'), lTxt = lupa.querySelector('p');
+  const abrir = f => { const i = f.querySelector('img'); lImg.src = i.currentSrc || i.src; lImg.alt = i.alt; lTxt.textContent = (f.querySelector('figcaption') || {}).textContent || ''; lupa.showModal(); };
+  document.querySelectorAll('[data-zoom]').forEach(f => {
+    f.addEventListener('click', () => abrir(f));
+    f.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abrir(f); } });
+  });
+  document.getElementById('lupa-cerrar').addEventListener('click', () => lupa.close());
+  lupa.addEventListener('click', e => { if (e.target === lupa) lupa.close(); });
+
+  // copiar el correo
+  const copiar = document.getElementById('copiar');
+  copiar.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText('jupa.nipa2004@gmail.com'); copiar.textContent = 'Copiado'; }
+    catch { copiar.textContent = 'jupa.nipa2004@gmail.com'; }
+    setTimeout(() => { copiar.textContent = 'Copiar el correo'; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
